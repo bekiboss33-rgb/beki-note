@@ -32,10 +32,19 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Initialize and Sync Android
+      - name: Create Capacitor Config & Sync Android
         run: |
-          npx cap init "Beki Note" "com.beki.note" --web-dir=dist || true
-          npx cap add android || true
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.beki.note",
+            "appName": "Beki Note",
+            "webDir": "dist",
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+          npx cap add android
           npx cap sync android
 
       - name: Add Android Permissions for Alarms & Audio
